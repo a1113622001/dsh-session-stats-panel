@@ -1,9 +1,14 @@
+> [!WARNING]
+> **已停止维护 · 2026-12-14**
+>
+> 本插件不再发布更新或适配新版 DeepSeek Harness。源码和安装说明仅供查阅，不建议新安装。
+> 内置价格表不再更新，请以服务商实际账单为准。
+
 <div align="center">
 
 # 📊 dsh-session-stats-panel
 ### 💰 DeepSeek Harness 实时会话统计 · 官方峰谷计费 · 账户余额看板插件
 
-[![Marketplace](https://img.shields.io/badge/Harness%20Marketplace-Available-purple.svg?style=flat-square&logo=deepseek)](https://github.com/a1113622001/dsh-session-stats-panel)
 [![Release](https://img.shields.io/npm/v/dsh-session-stats-panel?style=flat-square&color=blue&logo=npm)](https://www.npmjs.com/package/dsh-session-stats-panel)
 [![Node](https://img.shields.io/badge/Node.js-%3E%3D20-green?style=flat-square&logo=node.js)](https://nodejs.org/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](LICENSE)
@@ -22,9 +27,9 @@
 
 ---
 
-## 🛒 插件市场与安装方式
+## 🛒 安装方式（历史参考）
 
-### 方式 1：通过 Harness Web 插件市场一键安装（推荐）
+### 方式 1：通过 Harness Web 插件市场一键安装
 1. 打开 DeepSeek Harness Web 界面（默认 `http://127.0.0.1:3080`）；
 2. 进入 **`设置 (Settings)`** -> **`插件市场 (Plugin Inventory / Market)`**；
 3. 搜索 **`dsh-session-stats-panel`**，点击 **`安装 (Install)`** 即可完成热加载。
@@ -55,9 +60,9 @@ dsh plugin add github:a1113622001/dsh-session-stats-panel
 
 ---
 
-## 🕒 2026 官方最新峰谷定价支持
+## 🕒 历史峰谷定价（停止更新）
 
-插件内置 DeepSeek 官方最新峰谷计费规则（按北京时间自动切换）：
+插件内置 DeepSeek 当时的峰谷计费规则（按北京时间自动切换）：
 - **高峰时段**（周一至周五 09:00–12:00，14:00–18:00）：按标准基准价计费；
 - **空闲时段**（其余全部时段，含周六、周日全天）：**价格为高峰时段的一半**；
 - **模型覆盖**：原生支持 `deepseek-flash`（DeepSeek-V4.1-Flash）与 `deepseek-v4-pro`（DeepSeek-V4-Pro-0813）；兼容已下线的 `deepseek-v4-flash` / `deepseek-v4-flash-vision-exp`（请求仍由 V4.1-Flash 提供服务，按 Flash 价计费）；带版本后缀的 id（如 `deepseek-v4-pro-0813`）会自动归入所属系列，未知 `deepseek-*` 模型按 Flash 价兜底。

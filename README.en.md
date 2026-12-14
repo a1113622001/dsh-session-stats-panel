@@ -1,3 +1,9 @@
+> [!WARNING]
+> **No longer maintained as of December 14, 2026**
+>
+> There will be no further updates or compatibility fixes for new DeepSeek Harness releases. The source and installation instructions remain available for reference. We do not recommend new installations.
+> The embedded pricing table is frozen. Check your provider’s bill for actual charges.
+
 # dsh-session-stats-panel
 
 A DeepSeek Harness (cordis) **client plugin** that shows a stats panel for the current session on the right side of the page:
@@ -39,9 +45,9 @@ CNY per million tokens; cache writes are billed at the cache-hit price.
 
 The plugin auto-selects the price tier at "view time" (peak / off-peak; hover the cost row to see the tier). Session cost is an **estimate**: cumulative tokens cannot be sliced by time, so the whole amount is priced with whichever tier is active at view time.
 
-## Installation (web profile)
+## Installation (historical reference) (web profile)
 
-### Via the bundle manifest (recommended)
+### Via the bundle manifest
 
 ```bash
 dsh plugin add github:a1113622001/dsh-session-stats-panel
