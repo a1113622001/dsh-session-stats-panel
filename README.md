@@ -1,109 +1,30 @@
+# dsh-session-stats-panel
+
+简体中文 · [English](README.en.md)
+
 > [!WARNING]
-> **已停止维护 · 2026-12-14**
->
-> 本插件不再发布更新或适配新版 DeepSeek Harness。源码和安装说明仅供查阅，不建议新安装。
-> 内置价格表不再更新，请以服务商实际账单为准。
+> **已停止维护（2026-12-14）。** 不建议新安装，不再适配新版 DeepSeek Harness。内置价格表停留在 2026-09-18 的快照。面板金额是历史口径下的估算，实际费用以服务商账单为准。
 
-<div align="center">
+DeepSeek Harness 的 Web 插件，在右侧显示当前会话的用量和运行统计；DeepSeek 账户余额另行读取，不是会话余额。
 
-# 📊 dsh-session-stats-panel
-### 💰 DeepSeek Harness 实时会话统计 · 官方峰谷计费 · 账户余额看板插件
+## 面板显示什么
 
-[![Release](https://img.shields.io/npm/v/dsh-session-stats-panel?style=flat-square&color=blue&logo=npm)](https://www.npmjs.com/package/dsh-session-stats-panel)
-[![Node](https://img.shields.io/badge/Node.js-%3E%3D20-green?style=flat-square&logo=node.js)](https://nodejs.org/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](LICENSE)
+| 指标 | 计算方式 |
+| --- | --- |
+| 缓存命中率 | 缓存读 token ÷ 总计费输入 token（未命中输入、缓存读、缓存写） |
+| 累计 token | 未命中输入、缓存读、缓存写和输出之和 |
+| 模型请求与耗时 | 模型请求步骤数，以及累计模型与工具执行耗时（不是会话经过时长） |
+| 会话费用 | 仅对 DeepSeek 模型显示，按内置历史价格表估算 |
+| DeepSeek 账户余额 | 浏览器每两分钟向 Harness 后端查询；由后端读取凭据并调用 DeepSeek，API key 不返回浏览器 |
 
-[English](./README.en.md) · [简体中文](./README.md)
+## 如何解读费用
 
-</div>
+面板用**查看时刻**（北京时间）的峰谷档和会话当前模型，为整场会话的累计 token 估价。它不会逐次按请求时间或模型计算。会话跨越峰谷时段、切换过模型，或使用冻结价表未明确覆盖的模型时，估算可能与账单有较大差异。余额查询不可用时显示 `—`，不表示余额为零。
 
----
+历史环境要求：Node.js 20+，使用支持该插件接口的 Harness Web 环境；未验证新版兼容性。
 
-## 📖 项目简介
+## 项目资料
 
-**dsh-session-stats-panel** 是已上架 **DeepSeek Harness 官方插件市场** 的会话计量与成本监控客户端插件。
-
-无侵入式挂载在页面右侧，实时展示当前会话的 **Token 缓存命中率**、**官方峰谷计费估算**、**DeepSeek 官方账户余额**、**运行时长** 与 **累计 Tokens**，让大模型 Agent 开发的成本与效率一目了然。
-
----
-
-## 🛒 安装方式（历史参考）
-
-### 方式 1：通过 Harness Web 插件市场一键安装
-1. 打开 DeepSeek Harness Web 界面（默认 `http://127.0.0.1:3080`）；
-2. 进入 **`设置 (Settings)`** -> **`插件市场 (Plugin Inventory / Market)`**；
-3. 搜索 **`dsh-session-stats-panel`**，点击 **`安装 (Install)`** 即可完成热加载。
-
-### 方式 2：通过 Harness CLI 命令行安装
-```bash
-# 官方插件名一键添加
-dsh plugin add dsh-session-stats-panel
-
-# 或指定 profile 安装
-dsh plugin --profile web add dsh-session-stats-panel
-
-# 或直接从 GitHub 安装
-dsh plugin add github:a1113622001/dsh-session-stats-panel
-```
-
----
-
-## 📊 监控指标看板
-
-| 核心指标 | 数据源与计算方式 | 业务价值 |
-| :--- | :--- | :--- |
-| **平均命中率** | `cacheReadTokens / 计费输入 Tokens` | 直观评估 Prompt Caching 优化效果 |
-| **会话估算费用** | 按照 DeepSeek 官方峰谷价格表动态计算 | 精确核算单次 Agent 任务运行成本 |
-| **剩余账户余额** | 服务端凭据隔离路由拉取（每 2 分钟刷新） | 避免 Key 暴露前端的同时实时监控余额 |
-| **累计 Tokens** | 未命中输入 + 缓存读写 + 输出（千分位展示） | 掌握上下文膨胀与消耗规模 |
-| **模型请求次数** | 会话中模型调用步骤（`steps`）计数 | 监控 Agent 思考轮数与工具调用频次 |
-
----
-
-## 🕒 历史峰谷定价（停止更新）
-
-插件内置 DeepSeek 当时的峰谷计费规则（按北京时间自动切换）：
-- **高峰时段**（周一至周五 09:00–12:00，14:00–18:00）：按标准基准价计费；
-- **空闲时段**（其余全部时段，含周六、周日全天）：**价格为高峰时段的一半**；
-- **模型覆盖**：原生支持 `deepseek-flash`（DeepSeek-V4.1-Flash）与 `deepseek-v4-pro`（DeepSeek-V4-Pro-0813）；兼容已下线的 `deepseek-v4-flash` / `deepseek-v4-flash-vision-exp`（请求仍由 V4.1-Flash 提供服务，按 Flash 价计费）；带版本后缀的 id（如 `deepseek-v4-pro-0813`）会自动归入所属系列，未知 `deepseek-*` 模型按 Flash 价兜底。
-
-单位：**元 / 百万 tokens**，缓存写入按缓存命中价计费。
-
-| 模型 | 时段 | 缓存命中输入 | 缓存未命中输入 | 输出 |
-| :--- | :--- | ---: | ---: | ---: |
-| `deepseek-flash` | 空闲 | 0.02 | 1 | 4 |
-| `deepseek-flash` | 高峰 | 0.04 | 2 | 8 |
-| `deepseek-v4-pro` | 空闲 | 0.15 | 4.5 | 13.5 |
-| `deepseek-v4-pro` | 高峰 | 0.30 | 9.0 | 27.0 |
-
----
-
-## 🔒 服务端凭据隔离安全设计
-
-```mermaid
-flowchart LR
-    subgraph Browser ["🌐 前端浏览器 (Panel UI)"]
-        UI["会话面板看板 (仅 GET 请求余额数值 / 0 密钥暴露)"]
-    end
-
-    subgraph Backend ["🖥️ Harness 后端服务"]
-        Route["/plugins/session-stats-panel/balance 路由"]
-        Cred["Credentials 服务 (本地存储安全解析)"]
-    end
-
-    subgraph Official ["☁️ DeepSeek 官方接口"]
-        API["DeepSeek 官方账户余额 API"]
-    end
-
-    UI -->|GET 轮询| Route
-    Route --> Cred
-    Cred -->|附带 Key 请求| API
-    API -->|返回 Balance 数据| Route
-    Route -->|仅下发纯数值| UI
-```
-
----
-
-## 📄 开源许可证
-
-本项目采用 [MIT License](LICENSE) 授权开源。
+- [更新日志](CHANGELOG.md) · [历史安装说明](https://github.com/a1113622001/dsh-session-stats-panel/blob/ff9612fdbc5af878c32d19461d1b4cd7d5f58b84/README.en.md)
+- [面板与估算逻辑](lib/client.js) · [余额路由](lib/index.js) · [历史价格实现](lib/pricing.js)
+- [MIT 许可证](LICENSE)
